@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Giáo lý Thêm Sức 2026 - 100 Câu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .card-inner { transition: transform 0.6s; transform-style: preserve-3d; }
+        .flipped { transform: rotateY(180deg); }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col items-center p-4 font-sans text-slate-800">
+
+    <div class="max-w-2xl w-full text-center mb-6">
+        <h1 class="text-3xl font-bold text-indigo-900">Ôn tập Thêm Sức 2026</h1>
+        <p class="text-slate-600 mt-2">100 câu hỏi ôn tập - Nhấp vào thẻ để lật xem đáp án</p>
+    </div>
+
+    <div class="max-w-md w-full perspective-1000 h-80 mb-8 cursor-pointer" onclick="flipCard()">
+        <div id="flashcard" class="card-inner w-full h-full relative shadow-xl rounded-2xl">
+            <!-- Front -->
+            <div id="card-front" class="absolute w-full h-full bg-white p-8 rounded-2xl flex items-center justify-center border-t-8 border-indigo-600 backface-hidden shadow-sm">
+                <p id="question-text" class="text-xl font-medium text-center italic"></p>
+            </div>
+            <!-- Back -->
+            <div id="card-back" class="absolute w-full h-full bg-indigo-700 text-white p-8 rounded-2xl flex items-center justify-center backface-hidden rotate-y-180 shadow-sm">
+                <p id="answer-text" class="text-lg font-bold text-center"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-md w-full flex justify-between items-center gap-4">
+        <button onclick="prevCard()" class="px-6 py-3 bg-white border border-indigo-200 text-indigo-700 rounded-lg hover:bg-indigo-50 font-semibold transition">Trước</button>
+        <span id="progress" class="font-mono text-slate-500">1 / 100</span>
+        <button onclick="nextCard()" class="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-semibold transition">Sau</button>
+    </div>
+
+    <script>
+        const cards = [
+            { q: "Mầu nhiệm trung tâm của đức tin và đời sống Kitô giáo là gì?", a: "Mầu nhiệm Thiên Chúa Ba Ngôi" },
+            { q: "Bí tích Thêm Sức giúp chúng ta điều gì?", a: "Ban tràn đầy Chúa Thánh Thần để sống ơn Bí tích Rửa Tội mạnh mẽ hơn" },
+            { q: "Nghi thức chính yếu của Bí tích Thêm Sức là gì?", a: "Xức dầu thánh trên trán và đặt tay" },
+            { q: "Chúa Thánh Thần có mấy ơn?", a: "Có 7 ơn" },
+            { q: "Ai là thừa tác viên thông thường của Bí tích Thêm Sức?", a: "Giám mục" },
+            { q: "Những Bí tích nào in vào linh hồn dấu ấn thiêng liêng không thể xóa được?", a: "Rửa Tội, Thêm Sức, Truyền Chức Thánh" },
+            { q: "Ơn Khôn Ngoan của Chúa Thánh Thần giúp ta điều gì?", a: "Phân biệt điều phải, điều trái" },
+            { q: "Dấu chỉ 'Ấn Tín' của Chúa Thánh Thần có ý nghĩa gì?", a: "Xác nhận người đó thuộc về Đức Kitô" },
+            { q: "Hội thánh được gọi là Đền Thờ của Chúa Thánh Thần vì sao?", a: "Vì Chúa Thánh Thần luôn ở trong Hội Thánh như linh hồn" },
+            { q: "Ai là Thầy dạy ta cầu nguyện?", a: "Chúa Thánh Thần" },
+            { q: "Để lãnh nhận Bí tích Thêm Sức, điều kiện nào sau đây là quan trọng?", a: "Đã rửa tội, sạch tội trọng, học giáo lý đầy đủ" },
+            { q: "Hoa trái của Chúa Thánh Thần có bao nhiêu?", a: "Có 12 hoa trái" },
+            { q: "Trong nghi thức Bí tích Thêm Sức, người đỡ đầu làm gì?", a: "Đặt tay phải trên vai con đỡ đầu" },
+            { q: "Bí tích là gì?", a: "Dấu bên ngoài Chúa Giêsu lập để thông ban ân sủng" },
+            { q: "Chúa Thánh Thần là ai?", a: "Là Ngôi Ba Thiên Chúa" },
+            { q: "Ơn Sức Mạnh giúp ta điều gì?", a: "Chu toàn bổn phận và vượt qua khó khăn" },
+            { q: "Người lãnh Bí tích Thêm Sức có bổn phận nào?", a: "Nỗ lực thi hành Lời Chúa, góp phần xây dựng xã hội, giới thiệu Chúa" },
+            { q: "Mười điều răn Đức Chúa Trời tóm về mấy điều?", a: "Hai điều: Kính Chúa và Yêu người" },
+            { q: "Ngày nào trong tuần các em phải viếng Thánh thể, chia sẻ lời Chúa và lần hạt Mân Côi?", a: "Thứ hai" },
+            { q: "Khi tham dự các buổi học, các em cần mặc đồng phục gì?", a: "Đồng phục TNTT và đeo khăn quàng" },
+            { q: "Đức Giêsu Kitô liên hệ với Chúa Thánh Thần trong sứ vụ thế nào?", a: "Người được thánh hiến nhờ việc xức dầu bằng Chúa Thánh Thần" },
+            { q: "Phúc thật thứ nhất là gì?", a: "Ai có lòng khó khăn" },
+            { q: "Có mấy Bí tích trong Hội Thánh?", a: "Có 7 Bí tích" },
+            { q: "Khi tuyên xưng Thiên Chúa duy nhất, ta phải hiểu thế nào?", a: "Chỉ có một Thiên Chúa và ta chỉ thờ một mình Người" },
+            { q: "Những điều kiện nào để lãnh nhận các Bí tích?", a: "Đón nhận Lời Chúa, có đức tin và lòng ước muốn" },
+            { q: "Ơn Hiểu Biết giúp ta điều gì?", a: "Hiểu sâu xa những điều Chúa và Giáo Hội dạy" },
+            { q: "Trong trường hợp khẩn cấp, ai có nhiệm vụ ban Bí tích Thêm Sức?", a: "Bất cứ linh mục nào" },
+            { q: "Dấu chỉ Xức Dầu trong việc 'xức dầu bệnh nhân' diễn tả điều gì?", a: "Chữa lành và phục hồi" },
+            { q: "Ơn Thông Minh giúp ta điều gì?", a: "Nhận ra thánh ý Chúa" },
+            { q: "Để xây dựng công ích, ta cần làm gì?", a: "Tôn trọng luật công bằng và chu toàn trách nhiệm cá nhân" },
+            { q: "Kinh Lạy Cha là lời kinh do ai dạy?", a: "Chúa Giêsu" },
+            { q: "Mùa Vọng có ý nghĩa gì?", a: "Chuẩn bị tâm hồn đón chờ Chúa Giáng Sinh" },
+            { q: "Mùa Chay có ý nghĩa gì?", a: "Chuẩn bị mừng lễ Chúa Phục Sinh" },
+            { q: "Giáo lý Hội Thánh Công Giáo dạy về 4 trụ cột là gì?", a: "Tín kinh, Bí tích, Đời sống luân lý, Cầu nguyện" },
+            { q: "Ai là người đầu tiên được gọi là 'Đức tin của các vị tổ phụ'?", a: "Abraham" },
+            { q: "Đức Mẹ Maria được tuyên phong tín điều gì quan trọng nhất?", a: "Mẹ Thiên Chúa" },
+            { q: "Hội Thánh Công Giáo có mấy đặc tính?", a: "4 đặc tính: Duy nhất, Thánh thiện, Công giáo, Tông truyền" },
+            { q: "Các mối phúc thật có mấy mối?", a: "Có 8 mối" },
+            { q: "Phép Rửa Tội đem lại điều gì?", a: "Xóa bỏ tội tổ tông và tội cá nhân, trở nên con cái Thiên Chúa" },
+            { q: "Bí tích Thánh Thể là gì?", a: "Mình và Máu Thánh Chúa Giêsu dưới hình bánh và rượu" },
+            { q: "Tại sao gọi Chúa Nhật là ngày của Chúa?", a: "Vì đó là ngày Chúa Giêsu sống lại" },
+            { q: "Sách Kinh Thánh gồm mấy phần chính?", a: "Cựu Ước và Tân Ước" },
+            { q: "Trong Kinh Lạy Cha, 'Bánh hằng ngày' tượng trưng cho điều gì?", a: "Lương thực vật chất và lương thực thiêng liêng (Thánh Thể)" },
+            { q: "Ơn Lo Sợ của Chúa Thánh Thần có ý nghĩa gì?", a: "Sợ làm mất lòng Chúa vì yêu mến Người" },
+            { q: "Ai đã đặt tay trên Phaolô để ông được tràn đầy Chúa Thánh Thần?", a: "Anania" },
+            { q: "Trong ngày Lễ Ngũ Tuần, ai đã giảng cho dân chúng?", a: "Thánh Phêrô" },
+            { q: "Thánh Thần ngự xuống trên các Tông đồ dưới hình gì?", a: "Lưỡi lửa" },
+            { q: "Kinh 'Tin Kính' còn gọi là gì?", a: "Tuyên xưng đức tin" },
+            { q: "Giáo hội là gì?", a: "Cộng đoàn những người tin vào Đức Kitô" },
+            { q: "Thánh Giuse là bổn mạng của ai?", a: "Hội Thánh và các gia đình" },
+            { q: "Màu áo phụng vụ của Mùa Vọng là gì?", a: "Màu tím" },
+            { q: "Màu áo phụng vụ của Mùa Giáng Sinh là gì?", a: "Màu trắng" },
+            { q: "Màu áo phụng vụ của Mùa Chay là gì?", a: "Màu tím" },
+            { q: "Màu áo phụng vụ của Mùa Phục Sinh là gì?", a: "Màu trắng" },
+            { q: "Màu áo phụng vụ của lễ các vị tử đạo là gì?", a: "Màu đỏ" },
+            { q: "Màu áo phụng vụ thường niên là gì?", a: "Màu xanh" },
+            { q: "Kinh Mân Côi bao gồm các mầu nhiệm nào?", a: "Vui, Sáng, Thương, Mừng" },
+            { q: "Số lượng các kinh Kính Mừng trong một chuỗi Mân Côi thường là?", a: "50 kinh" },
+            { q: "Ai là vị Tông đồ đã chối Chúa Giêsu 3 lần?", a: "Thánh Phêrô" },
+            { q: "Ai là người môn đệ Chúa yêu?", a: "Thánh Gioan" },
+            { q: "Ai là người đã bán Chúa Giêsu?", a: "Giuđa Iscariot" },
+            { q: "Chúa Giêsu rao giảng tin mừng ở đâu nhiều nhất?", a: "Galilê" },
+            { q: "Ai đã dọn đường cho Chúa Giêsu?", a: "Gioan Tẩy Giả" },
+            { q: "Chúa Giêsu làm phép lạ đầu tiên ở đâu?", a: "Tiệc cưới Cana" },
+            { q: "Ai đã xin xác Chúa Giêsu xuống khỏi thập giá?", a: "Ông Giuse người Arimathea" },
+            { q: "Những người đầu tiên được báo tin Chúa sống lại là ai?", a: "Các người phụ nữ (trong đó có Maria Mađalêna)" },
+            { q: "Bí tích Hòa Giải có bao nhiêu phần chính?", a: "Xét mình, ăn năn tội, thú tội, đền tội" },
+            { q: "Tội trọng là gì?", a: "Tội phạm điều nặng, biết rõ, cố tình" },
+            { q: "Ơn Đạo Đức giúp ta điều gì?", a: "Yêu mến cầu nguyện và tôn kính Thiên Chúa" },
+            { q: "Sách Giáo lý Hội Thánh Công Giáo được chia thành mấy phần?", a: "4 phần" },
+            { q: "Đức tin là gì?", a: "Là ơn Thiên Chúa ban để ta tin những điều Người mạc khải" },
+            { q: "Các nhân đức đối thần là gì?", a: "Tin, Cậy, Mến" },
+            { q: "Các nhân đức đối nhân (nhân đức luân lý) là gì?", a: "Khôn ngoan, Công bằng, Can đảm, Tiết độ" },
+            { q: "Thiên Chúa tạo dựng con người giống ai?", a: "Giống hình ảnh Thiên Chúa" },
+            { q: "Tại sao Thiên Chúa tạo dựng con người?", a: "Để con người được hạnh phúc và chia sẻ sự sống với Người" },
+            { q: "Linh hồn con người có đặc điểm gì?", a: "Bất tử" },
+            { q: "Chúng ta phải làm gì trước khi rước lễ?", a: "Giữ chay ít nhất 1 giờ" },
+            { q: "Ai là người quản lý tài sản của Hội Thánh toàn cầu?", a: "Đức Giáo Hoàng" },
+            { q: "Giám mục có nhiệm vụ gì chính?", a: "Giảng dạy, thánh hóa, cai quản giáo phận" },
+            { q: "Mỗi người Kitô hữu có bổn phận gì đối với Giáo hội?", a: "Cầu nguyện, đóng góp và xây dựng" },
+            { q: "Lời Chúa là gì?", a: "Sức mạnh cứu độ của Thiên Chúa" },
+            { q: "Tại sao chúng ta phải đi lễ ngày Chúa nhật?", a: "Vì luật Chúa và Hội Thánh buộc" },
+            { q: "Dấu chỉ của Bí tích Rửa Tội là gì?", a: "Nước" },
+            { q: "Dấu chỉ của Bí tích Xức Dầu Bệnh Nhân là gì?", a: "Dầu thánh và đặt tay" },
+            { q: "Dấu chỉ của Bí tích Hôn Phối là gì?", a: "Sự ưng thuận của đôi bạn" },
+            { q: "Dấu chỉ của Bí tích Truyền Chức là gì?", a: "Đặt tay của Giám mục" },
+            { q: "Ai là Đấng Cứu Thế?", a: "Đức Giêsu Kitô" },
+            { q: "Hội Thánh gọi ngày Chúa Nhật là ngày gì?", a: "Ngày của Chúa (Lễ nghỉ)" },
+            { q: "Đức Mẹ hiện ra tại Fatima vào năm nào?", a: "1917" },
+            { q: "Ai là vị thánh bổn mạng của các giáo lý viên?", a: "Thánh Charles Borromeo" },
+            { q: "Thánh nữ Têrêsa Hài Đồng Giêsu nổi tiếng với điều gì?", a: "Con đường thơ ấu thiêng liêng" },
+            { q: "Tội tổ tông là gì?", a: "Sự mất đi ân sủng nguyên thủy do tổ phụ Adam gây ra" },
+            { q: "Phép lạ hóa bánh ra nhiều diễn tả điều gì?", a: "Chúa Giêsu nuôi dưỡng dân chúng và dấu chỉ Thánh Thể" },
+            { q: "Chúa Giêsu lên trời khi nào?", a: "40 ngày sau khi sống lại" },
+            { q: "Chúa Thánh Thần hiện xuống khi nào?", a: "50 ngày sau khi Chúa sống lại" },
+            { q: "Ai là cha của đức tin?", a: "Abraham" },
+            { q: "Cầu nguyện là gì?", a: "Nâng tâm hồn lên cùng Thiên Chúa" },
+            { q: "Lời cầu nguyện hay nhất là gì?", a: "Kinh Lạy Cha" },
+            { q: "Chúng ta cần làm gì để sống đẹp lòng Chúa?", a: "Thực hành đức ái và giữ giới răn" }
+        ];
+
+        let currentIdx = 0;
+        let isFlipped = false;
+
+        function updateCard() {
+            const card = document.getElementById('flashcard');
+            if (isFlipped) {
+                card.classList.remove('flipped');
+                isFlipped = false;
+            }
+            setTimeout(() => {
+                document.getElementById('question-text').innerText = cards[currentIdx].q;
+                document.getElementById('answer-text').innerText = cards[currentIdx].a;
+                document.getElementById('progress').innerText = `${currentIdx + 1} / ${cards.length}`;
+            }, 150);
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        }
+
+        function nextCard() {
+            currentIdx = (currentIdx + 1) % cards.length;
+            updateCard();
+        }
+
+        function prevCard() {
+            currentIdx = (currentIdx - 1 + cards.length) % cards.length;
+            updateCard();
+        }
+
+        updateCard();
+    </script>
+</body>
+</html>
